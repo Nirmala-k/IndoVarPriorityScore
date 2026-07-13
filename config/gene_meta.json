@@ -1,0 +1,418 @@
+{
+ "ADA": {
+  "uniprot": "P00813",
+  "ensembl": "ENSG00000196839",
+  "entrez": "100",
+  "chr": "20",
+  "start": 44584896,
+  "end": 44652252
+ },
+ "APOB": {
+  "uniprot": "P04114",
+  "ensembl": "ENSG00000084674",
+  "entrez": "338",
+  "chr": "2",
+  "start": 21001305,
+  "end": 21044075
+ },
+ "ARSA": {
+  "uniprot": "P15289",
+  "ensembl": "ENSG00000100299",
+  "entrez": "410",
+  "chr": "22",
+  "start": 50622754,
+  "end": 50628177
+ },
+ "ATM": {
+  "uniprot": "Q13315",
+  "ensembl": "ENSG00000149311",
+  "entrez": "472",
+  "chr": "11",
+  "start": 108222788,
+  "end": 108369102
+ },
+ "ATP7B": {
+  "uniprot": "P35670",
+  "ensembl": "ENSG00000123191",
+  "entrez": "540",
+  "chr": "13",
+  "start": 51930436,
+  "end": 52012198
+ },
+ "BRCA1": {
+  "uniprot": "P38398",
+  "ensembl": "ENSG00000012048",
+  "entrez": "672",
+  "chr": "17",
+  "start": 43044292,
+  "end": 43170245
+ },
+ "BRCA2": {
+  "uniprot": "P51587",
+  "ensembl": "ENSG00000139618",
+  "entrez": "675",
+  "chr": "13",
+  "start": 32315086,
+  "end": 32400268
+ },
+ "BRIP1": {
+  "uniprot": "Q9BX63",
+  "ensembl": "ENSG00000136492",
+  "entrez": "83990",
+  "chr": "17",
+  "start": 61679139,
+  "end": 61863561
+ },
+ "BTK": {
+  "uniprot": "Q06187",
+  "ensembl": "ENSG00000010671",
+  "entrez": "695",
+  "chr": "X",
+  "start": 101349338,
+  "end": 101390796
+ },
+ "CASQ2": {
+  "uniprot": "O14958",
+  "ensembl": "ENSG00000118729",
+  "entrez": "845",
+  "chr": "1",
+  "start": 115697988,
+  "end": 115837921
+ },
+ "CHEK2": {
+  "uniprot": "O96017",
+  "ensembl": "ENSG00000183765",
+  "entrez": "11200",
+  "chr": "22",
+  "start": 28687738,
+  "end": 28742422
+ },
+ "COL3A1": {
+  "uniprot": "P02461",
+  "ensembl": "ENSG00000168542",
+  "entrez": "1281",
+  "chr": "2",
+  "start": 188974371,
+  "end": 189012746
+ },
+ "DOCK8": {
+  "uniprot": "Q8NF50",
+  "ensembl": "ENSG00000107099",
+  "entrez": "81704",
+  "chr": "9",
+  "start": 214676,
+  "end": 465530
+ },
+ "DSP": {
+  "uniprot": "P15924",
+  "ensembl": "ENSG00000096696",
+  "entrez": "1832",
+  "chr": "6",
+  "start": 7541320,
+  "end": 7586717
+ },
+ "FBN1": {
+  "uniprot": "P35555",
+  "ensembl": "ENSG00000166147",
+  "entrez": "2200",
+  "chr": "15",
+  "start": 48408016,
+  "end": 48645791
+ },
+ "FLNC": {
+  "uniprot": "Q14315",
+  "ensembl": "ENSG00000128591",
+  "entrez": "2318",
+  "chr": "7",
+  "start": 128830292,
+  "end": 128859275
+ },
+ "FOXP3": {
+  "uniprot": "Q9BZS1",
+  "ensembl": "ENSG00000049768",
+  "entrez": "50943",
+  "chr": "X",
+  "start": 49250436,
+  "end": 49264800
+ },
+ "GAA": {
+  "uniprot": "P10253",
+  "ensembl": "ENSG00000171298",
+  "entrez": "2548",
+  "chr": "17",
+  "start": 80101526,
+  "end": 80119881
+ },
+ "GALC": {
+  "uniprot": "P54803",
+  "ensembl": "ENSG00000054983",
+  "entrez": "2581",
+  "chr": "14",
+  "start": 87837820,
+  "end": 87993665
+ },
+ "GBA1": {
+  "uniprot": "P04062",
+  "ensembl": "ENSG00000262446",
+  "entrez": "2629",
+  "chr": "1",
+  "start": 155231270,
+  "end": 155245178
+ },
+ "IDUA": {
+  "uniprot": "P35475",
+  "ensembl": "ENSG00000127415",
+  "entrez": "3425",
+  "chr": "4",
+  "start": 986997,
+  "end": 1008344
+ },
+ "IL2RG": {
+  "uniprot": "P31785",
+  "ensembl": "ENSG00000147168",
+  "entrez": "3561",
+  "chr": "X",
+  "start": 71107404,
+  "end": 71112108
+ },
+ "JAK3": {
+  "uniprot": "P52333",
+  "ensembl": "ENSG00000105639",
+  "entrez": "3718",
+  "chr": "19",
+  "start": 17824780,
+  "end": 17848071
+ },
+ "JUP": {
+  "uniprot": "P14923",
+  "ensembl": "ENSG00000173801",
+  "entrez": "3728",
+  "chr": "17",
+  "start": 41750887,
+  "end": 41797798
+ },
+ "KCNH2": {
+  "uniprot": "Q12809",
+  "ensembl": "ENSG00000055118",
+  "entrez": "3757",
+  "chr": "7",
+  "start": 150944064,
+  "end": 150978394
+ },
+ "KCNQ1": {
+  "uniprot": "P51787",
+  "ensembl": "ENSG00000282076",
+  "entrez": "3784",
+  "chr": "11",
+  "start": 2444654,
+  "end": 2849105
+ },
+ "LDLR": {
+  "uniprot": "P01130",
+  "ensembl": "ENSG00000130164",
+  "entrez": "3949",
+  "chr": "19",
+  "start": 11089418,
+  "end": 11133830
+ },
+ "LDLRAP1": {
+  "uniprot": "Q5SW96",
+  "ensembl": "ENSG00000157978",
+  "entrez": "26119",
+  "chr": "1",
+  "start": 25543550,
+  "end": 25591296
+ },
+ "LMNA": {
+  "uniprot": "P02545",
+  "ensembl": "ENSG00000160789",
+  "entrez": "4000",
+  "chr": "1",
+  "start": 156082572,
+  "end": 156140085
+ },
+ "LRBA": {
+  "uniprot": "P50851",
+  "ensembl": "ENSG00000198589",
+  "entrez": "987",
+  "chr": "4",
+  "start": 150264430,
+  "end": 151015755
+ },
+ "LYST": {
+  "uniprot": "Q99698",
+  "ensembl": "ENSG00000143669",
+  "entrez": "1130",
+  "chr": "1",
+  "start": 235661041,
+  "end": 235883724
+ },
+ "MEFV": {
+  "uniprot": "O15553",
+  "ensembl": "ENSG00000103313",
+  "entrez": "4210",
+  "chr": "16",
+  "start": 3240392,
+  "end": 3256954
+ },
+ "MYBPC3": {
+  "uniprot": "Q14896",
+  "ensembl": "ENSG00000134571",
+  "entrez": "4607",
+  "chr": "11",
+  "start": 47331406,
+  "end": 47352702
+ },
+ "MYH7": {
+  "uniprot": "P12883",
+  "ensembl": "ENSG00000092054",
+  "entrez": "4625",
+  "chr": "14",
+  "start": 23412732,
+  "end": 23436137
+ },
+ "NPC1": {
+  "uniprot": "O15118",
+  "ensembl": "ENSG00000141458",
+  "entrez": "4864",
+  "chr": "18",
+  "start": 23506184,
+  "end": 23586969
+ },
+ "PALB2": {
+  "uniprot": "Q86YC2",
+  "ensembl": "ENSG00000083093",
+  "entrez": "79728",
+  "chr": "16",
+  "start": 23603158,
+  "end": 23641342
+ },
+ "PRF1": {
+  "uniprot": "P14222",
+  "ensembl": "ENSG00000180644",
+  "entrez": "5551",
+  "chr": "10",
+  "start": 70596401,
+  "end": 70602788
+ },
+ "RAD51C": {
+  "uniprot": "O43502",
+  "ensembl": "ENSG00000108384",
+  "entrez": "5889",
+  "chr": "17",
+  "start": 58692569,
+  "end": 58735611
+ },
+ "RAD51D": {
+  "uniprot": "O75771",
+  "ensembl": "ENSG00000185379",
+  "entrez": "5892",
+  "chr": "17",
+  "start": 35092221,
+  "end": 35121522
+ },
+ "RAG1": {
+  "uniprot": "P15918",
+  "ensembl": "ENSG00000166349",
+  "entrez": "5896",
+  "chr": "11",
+  "start": 36510348,
+  "end": 36593156
+ },
+ "RAG2": {
+  "uniprot": "P55895",
+  "ensembl": "ENSG00000175097",
+  "entrez": "5897",
+  "chr": "11",
+  "start": 36575574,
+  "end": 36598279
+ },
+ "RYR2": {
+  "uniprot": "Q92736",
+  "ensembl": "ENSG00000198626",
+  "entrez": "6262",
+  "chr": "1",
+  "start": 237042184,
+  "end": 237833988
+ },
+ "SCN5A": {
+  "uniprot": "Q14524",
+  "ensembl": "ENSG00000183873",
+  "entrez": "6331",
+  "chr": "3",
+  "start": 38548057,
+  "end": 38649743
+ },
+ "SMPD1": {
+  "uniprot": "P17405",
+  "ensembl": "ENSG00000166311",
+  "entrez": "6609",
+  "chr": "11",
+  "start": 6390381,
+  "end": 6394998
+ },
+ "STX11": {
+  "uniprot": "O75558",
+  "ensembl": "ENSG00000135604",
+  "entrez": "8676",
+  "chr": "6",
+  "start": 144149970,
+  "end": 144191939
+ },
+ "TECRL": {
+  "uniprot": "Q5HYJ1",
+  "ensembl": "ENSG00000205678",
+  "entrez": "253017",
+  "chr": "4",
+  "start": 64275255,
+  "end": 64409578
+ },
+ "TP53": {
+  "uniprot": "P04637",
+  "ensembl": "ENSG00000141510",
+  "entrez": "7157",
+  "chr": "17",
+  "start": 7661779,
+  "end": 7687546
+ },
+ "TPP1": {
+  "uniprot": "O14773",
+  "ensembl": "ENSG00000166340",
+  "entrez": "1200",
+  "chr": "11",
+  "start": 6612768,
+  "end": 6619448
+ },
+ "TRDN": {
+  "uniprot": "Q13061",
+  "ensembl": "ENSG00000186439",
+  "entrez": "10345",
+  "chr": "6",
+  "start": 123215088,
+  "end": 123637316
+ },
+ "UNC13D": {
+  "uniprot": "Q70J99",
+  "ensembl": "ENSG00000092929",
+  "entrez": "201294",
+  "chr": "17",
+  "start": 75827032,
+  "end": 75845353
+ },
+ "WAS": {
+  "uniprot": "P42768",
+  "ensembl": "ENSG00000015285",
+  "entrez": "7454",
+  "chr": "X",
+  "start": 48676593,
+  "end": 48691431
+ },
+ "XIAP": {
+  "uniprot": "P98170",
+  "ensembl": "ENSG00000101966",
+  "entrez": "331",
+  "chr": "X",
+  "start": 123859693,
+  "end": 123913972
+ }
+}

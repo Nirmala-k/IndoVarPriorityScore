@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPS Multi-Condition Variant Priority Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.0.4/3Dmol-min.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{--bg:#0f1419;--card:#1a2028;--ink:#e6edf3;--mut:#9aa7b4;--line:#2a3441;--accent:#4a9eff;
+--ar:#2c6fbb;--arxl:#6a51a3;--ad:#c0392b;--hi:#27ae60;--md:#e67e22;--lo:#7f8c8d;--hdr1:#141b23;--hdr2:#0f1419;--tabbg:#131920;--inhbg:#233;--v3bg:#0a0e12;--input:#0f151c;--rowhover:#1f2831;}
+body.light{--bg:#f4f6f9;--card:#ffffff;--ink:#1a2028;--mut:#5a6673;--line:#d4dbe3;--accent:#1a6fd6;
+--hdr1:#ffffff;--hdr2:#eef2f7;--tabbg:#e9eef4;--inhbg:#dbe4ee;--v3bg:#eef2f7;--input:#f4f6f9;--rowhover:#dbeafe;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:16px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hdr1),var(--hdr2));display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#themebtn{background:var(--inhbg);border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0}
+#themebtn:hover{border-color:var(--accent)}
+h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.2px}
+.sub{color:var(--mut);font-size:12px;margin-top:3px}
+#tabs{display:flex;gap:2px;padding:0 18px;background:var(--tabbg);border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{padding:11px 16px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;white-space:nowrap;font-weight:600;font-size:12.5px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .inh{font-size:10px;opacity:.7;margin-left:5px;padding:1px 5px;border-radius:3px;background:var(--inhbg)}
+.wrap{padding:18px 22px;max-width:1400px;margin:0 auto}
+.pbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.pbar .q{flex:1;min-width:280px;color:var(--mut);font-style:italic;font-size:12.5px}
+.pill{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600}
+.pill.ar{background:rgba(44,111,187,.22);color:#7fb8ff}
+.pill.arxl{background:rgba(106,81,163,.22);color:#c0a8ff}
+.pill.ad{background:rgba(192,57,43,.22);color:#ff9b8f}
+.stat{font-size:11px;color:var(--mut)}.stat b{color:var(--ink);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.card h3{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink)}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input,select{background:var(--input);border:1px solid var(--line);color:var(--ink);padding:6px 9px;border-radius:6px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:5px 7px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+th:hover{color:var(--ink)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--rowhover)}
+tbody tr.sel{background:rgba(74,158,255,.14)}
+.tbox{max-height:560px;overflow:auto}
+.vps{font-weight:700;padding:1px 7px;border-radius:4px;font-size:11.5px;color:#fff;display:inline-block;min-width:34px;text-align:center}
+.gene{font-weight:700;color:#7fb8ff}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.axrow{display:flex;align-items:center;gap:8px;margin:6px 0}
+.axname{width:150px;font-size:11.5px;color:var(--mut)}
+.axbar{flex:1;height:16px;background:var(--input);border-radius:4px;overflow:hidden;position:relative}
+.axfill{height:100%;border-radius:4px}
+.axval{width:44px;text-align:right;font-size:11.5px;font-weight:600}
+.na{color:var(--lo);font-style:italic}
+.reason{margin-top:10px;padding:9px 11px;background:var(--input);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:12px;color:var(--mut)}
+#viewer3d{position:relative;width:100%;height:340px;background:var(--v3bg);border-radius:6px;overflow:hidden}
+#viewer3d canvas{position:absolute!important;top:0;left:0}
+.v3ctl{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.legend{font-size:11px;color:var(--mut);margin-top:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12px;margin:8px 0}
+.kv .k{color:var(--mut)}
+.tx{font-size:11.5px;color:var(--md)}
+.btn{background:var(--inhbg);border:1px solid var(--line);color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:11.5px}
+.btn:hover{background:#2c3947}
+.chip{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:600;margin-left:4px}
+svg{display:block}
+.tip{position:fixed;background:var(--v3bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:11px;pointer-events:none;z-index:9999;max-width:280px;display:none}
+</style></head>
+<body>
+<header>
+<div>
+<h1>VPS &mdash; Variant Priority Score Dashboard</h1>
+<div class="sub">Inheritance-aware research triage for novel VUS across 5 clinical scenarios &middot; IndiGenomes novel variants &middot; GRCh38 &middot; <b>research prioritisation, not a clinical call</b></div>
+</div>
+<button id="themebtn" title="Toggle day / night theme">&#9790; Night</button>
+</header>
+<div id="tabs"></div>
+<div class="wrap">
+ <div class="pbar" id="pbar"></div>
+ <div class="grid">
+  <div class="card">
+   <h3>Prioritised novel variants</h3>
+   <div class="ctrls">
+     <input id="q" placeholder="search gene / variant" style="flex:1;min-width:120px">
+     <select id="fgene"><option value="">all genes</option></select>
+     <select id="fclass"><option value="">all classes</option><option value="missense">missense</option><option value="LOF">LOF (truncating)</option><option value="non-coding">non-coding / synonymous</option><option value="in-frame indel">in-frame indel</option></select>
+     <label class="stat"><input type="checkbox" id="fhi"> VPS &ge; 50 only</label>
+   </div>
+   <div class="tbox"><table id="vtab"><thead><tr>
+     <th data-k="gene">Gene</th><th data-k="hgvsp">Variant</th><th data-k="class">Class</th>
+     <th data-k="pos" title="GRCh38 chromosome:position">Chr:Pos</th>
+     <th data-k="refalt" title="Reference &gt; Alternate allele">Ref&gt;Alt</th>
+     <th data-k="vps">VPS</th>
+     <th data-k="esm2" title="ESM-2 650M masked-marginal log-likelihood ratio (negative = damaging)">ESM-2</th>
+     <th data-k="evo2" title="Evo2-7B zero-shot genomic ΔLL (negative = damaging)">Evo2</th>
+     <th data-k="revel" title="REVEL ensemble missense score (0-1, high = damaging)">REVEL</th>
+     <th data-k="am" title="AlphaMissense pathogenicity (0-1)">AlphaMis</th>
+     <th data-k="cadd" title="CADD phred">CADD</th>
+     <th data-k="splice" title="Splice / consequence category">Splice/Csq</th>
+     <th data-k="pathv">Path</th><th data-k="domain">Domain</th>
+   </tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card" id="expl">
+   <h3>Variant evidence &mdash; <span id="exname" class="mono">select a variant</span></h3>
+   <div id="exbody"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Panel analytics &mdash; validation, decomposition, frequency model</h3>
+  <img id="panelfig" style="width:100%;border-radius:6px" alt="panel analytics">
+  <div class="legend">(a) VPS distribution for known ClinVar P/LP, known B/LB, and this cohort's novel variants (known labels not used as scoring input). (b) Top-15 novel missense, decomposed into the 5 weighted axis contributions. (c) ESM-2 vs Evo2 for the panel's missense &mdash; an interactive version with hover is in the section below.</div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Model score explorer &mdash; ESM-2, Evo2, VPS</h3>
+  <div class="v3ctl" style="margin-bottom:8px">
+    <label class="legend">Variant class:</label>
+    <select id="scatterclass">
+      <option value="missense">missense (ESM-2 vs Evo2)</option>
+      <option value="LOF">LOF / truncating (Evo2 vs VPS)</option>
+      <option value="non-coding">non-coding / synonymous (Evo2 vs VPS)</option>
+      <option value="in-frame indel">in-frame indel (Evo2 vs VPS)</option>
+    </select>
+  </div>
+  <div id="modelscatter" style="width:100%;height:440px"></div>
+  <div class="legend">Each point is a novel variant, coloured by VPS. Hover for gene, variant, VPS, and the model scores. For <b>missense</b> the axes are ESM-2 LLR (x) vs Evo2 &Delta;LL (y) &mdash; both negative = both models call the substitution damaging (lower-left). For non-missense classes (no protein-level ESM score) the axes switch to Evo2 &Delta;LL (x) vs VPS (y).</div>
+  <div id="modelbox" style="width:100%;height:360px;margin-top:14px"></div>
+  <div class="legend">Distributions by variant type. <b>Left:</b> final <b>VPS</b> &mdash; LOF and in-frame indels rank highest (truncating / frequency-driven), missense span a wide range, non-coding/synonymous sit lowest (genomic-only axes). <b>Right:</b> Evo2 &Delta;LL &mdash; genomic, computed for every class; more negative = more disruptive. Non-coding/synonymous cluster near zero (most tolerated) with a damaging tail (splice-disrupting variants).</div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Cohort provenance &mdash; where these variants come from</h3>
+  <div id="worldmap" style="width:100%;height:420px"></div>
+  <div class="legend">All novel variants are calls from the <b>IndiGenomes</b> cohort (1,029 Indian whole genomes, CSIR-IGIB) and are <b>absent from gnomAD</b> &mdash; i.e. Indian-population-specific variants underrepresented in the global databases that most classifiers were trained on. Bubble size = novel variants in this panel. Grey markers show the major ancestries gnomAD samples, for contrast.</div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>3D structure &mdash; <span id="s3name" class="mono">&mdash;</span></h3>
+  <div class="v3ctl">
+    <select id="d3color"><option value="plddt">colour: pLDDT confidence</option><option value="spectrum">colour: N&rarr;C spectrum</option></select>
+    <button class="btn" id="d3spin">toggle spin</button>
+    <span class="legend" id="s3note"></span>
+  </div>
+  <div id="viewer3d"></div>
+  <div class="legend">Variant residue shown as a magenta sphere. Structure fetched live from AlphaFold DB (EBI). Large multi-fragment proteins (APOB, ATM, BRCA2, FBN1, LRBA, RYR2) have no single-fragment model &mdash; the structural axis is renormalised for their variants.</div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Locus context &mdash; <span id="chrname" class="mono">&mdash;</span></h3>
+  <div id="chrom"></div>
+  <div class="legend">Novel scored variants placed at their <b>true chromosomal position</b> along each gene body (GRCh38, Mb ticks on the x-axis), coloured by VPS. Shapes: &#9679; missense &middot; &#9632; LOF (truncating) &middot; &#9670; non-coding / synonymous. Hover for position + class; click to load a variant.</div>
+ </div>
+ <div style="margin-top:20px;color:var(--mut);font-size:11px;border-top:1px solid var(--line);padding-top:12px">
+  VPS = 100 &times; weighted mean of 5 axes (pathogenicity 0.30, population frequency 0.25, module criticality 0.20, regional density 0.15, structure 0.10; missing axes renormalised). Frequency axis is <b>inheritance-aware</b>: AR uses recessive MCAF &radic;(prev/pen)&times;max_af, AD uses dominant MCAF (prev/pen)&times;max_af, XL uses prev/pen. Novel variants are gnomAD-absent &rarr; frequency axis = 1.0 (ACMG PM2). Validation (ClinVar P/LP vs B/LB, labels not used as input): ATP7B +16.4, GBA1 +41.2, SCN5A +23.0, BRCA1 +19.8.
+ </div>
+</div>
+<div class="tip" id="tip"></div>
+<script>const BUNDLE=__BUNDLE__;</script>
+<script>const FIGS=__FIGS__;</script>
+<script>const GEO=__GEO__;</script>
+<script>__APP__</script>
+</body></html>
