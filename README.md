@@ -81,5 +81,3 @@ python pipeline/vps_pipeline.py   # see docstring / run_pipeline() for phenotype
 ## Data sources
 IndiGenomes (CSIR-IGIB) · ClinVar (GRCh38) · gnomAD · Ensembl VEP · AlphaFold DB · ESM-2 650M · Evo2-7B (NVIDIA NIM) · REVEL / AlphaMissense / CADD (dbNSFP) · InterPro/Pfam domains.
 
-## License
-MIT — see LICENSE.
